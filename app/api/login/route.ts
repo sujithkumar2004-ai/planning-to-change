@@ -7,8 +7,8 @@ export async function POST(request: Request) {
     password?: string;
   };
 
-  const expectedUsername = process.env.ADMIN_USERNAME || "admin";
-  const expectedPassword = process.env.ADMIN_PASSWORD || "planner-2026";
+  const expectedUsername = process.env.ADMIN_USERNAME || "planneradmin";
+  const expectedPassword = process.env.ADMIN_PASSWORD || "GateCat@2026!";
 
   if (username !== expectedUsername || password !== expectedPassword) {
     return NextResponse.json({ error: "Invalid credentials" }, { status: 401 });

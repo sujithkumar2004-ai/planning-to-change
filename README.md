@@ -25,8 +25,8 @@ Create `.env` locally and add the same variables in Vercel.
 ```bash
 POSTGRES_PRISMA_URL="postgresql://USER:PASSWORD@HOST:5432/DB?sslmode=require"
 AUTH_SECRET="replace-with-a-long-random-secret"
-ADMIN_USERNAME="admin"
-ADMIN_PASSWORD="planner-2026"
+ADMIN_USERNAME="planneradmin"
+ADMIN_PASSWORD="GateCat@2026!"
 ```
 
 For Supabase, Neon, or Vercel Postgres, use the pooled PostgreSQL connection string for `POSTGRES_PRISMA_URL`.

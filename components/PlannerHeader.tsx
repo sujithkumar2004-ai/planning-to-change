@@ -15,8 +15,8 @@ export function PlannerHeader({ days, todayIso, onSeed, onPrint }: PlannerHeader
   const percent = total ? Math.round((done / total) * 100) : 0;
 
   return (
-    <header className="overflow-hidden rounded-lg border border-white/10 bg-[#111827] text-white shadow-2xl">
-      <div className="grid gap-8 p-6 md:grid-cols-[1fr_auto] md:p-8">
+    <header className="overflow-hidden rounded-lg border border-slate-800 bg-slate-950 text-white shadow-2xl">
+      <div className="grid gap-8 p-5 md:grid-cols-[1fr_340px] md:p-8">
         <div>
           <p className="text-xs font-black uppercase tracking-normal text-amber-300">
             Exam Planner • {PLANNER_START_DATE} to {PLANNER_END_DATE}
@@ -28,32 +28,46 @@ export function PlannerHeader({ days, todayIso, onSeed, onPrint }: PlannerHeader
             PostgreSQL-backed daily tasks, checkboxes, notes, weekly progress, and a CAT finish lock on{" "}
             <span className="font-black text-emerald-300">{CAT_END_DATE}</span>.
           </p>
+          <div className="mt-6 grid max-w-3xl gap-2 sm:grid-cols-3">
+            <div className="border-l-4 border-emerald-400 bg-white/5 p-3">
+              <p className="text-xs font-bold text-slate-400">Planner days</p>
+              <p className="text-2xl font-black">{days.length || 246}</p>
+            </div>
+            <div className="border-l-4 border-amber-300 bg-white/5 p-3">
+              <p className="text-xs font-bold text-slate-400">Today lock</p>
+              <p className="text-2xl font-black">{today?.date ?? "Seed DB"}</p>
+            </div>
+            <div className="border-l-4 border-sky-300 bg-white/5 p-3">
+              <p className="text-xs font-bold text-slate-400">Daily checks</p>
+              <p className="text-2xl font-black">{progressKeys.length}</p>
+            </div>
+          </div>
         </div>
-        <div className="grid min-w-64 gap-3 rounded-lg border border-white/10 bg-white/5 p-4">
+        <div className="grid gap-3 rounded-lg border border-white/10 bg-white p-4 text-slate-950">
           <div>
-            <p className="text-xs font-bold uppercase text-slate-400">Overall</p>
+            <p className="text-xs font-bold uppercase text-slate-500">Overall completion</p>
             <p className="text-4xl font-black">{percent}%</p>
-            <div className="mt-2 h-2 overflow-hidden rounded-full bg-slate-800">
-              <div className="h-full rounded-full bg-emerald-400" style={{ width: `${percent}%` }} />
+            <div className="mt-2 h-2 overflow-hidden rounded-full bg-slate-200">
+              <div className="h-full rounded-full bg-emerald-500" style={{ width: `${percent}%` }} />
             </div>
           </div>
           <div className="grid grid-cols-2 gap-2 text-sm">
-            <div className="rounded-md bg-white/5 p-3">
-              <p className="text-slate-400">Today</p>
+            <div className="border border-slate-200 bg-slate-50 p-3">
+              <p className="text-slate-500">Today</p>
               <p className="font-black">{today?.date ?? "Seed DB"}</p>
             </div>
-            <div className="rounded-md bg-white/5 p-3">
-              <p className="text-slate-400">Checks</p>
+            <div className="border border-slate-200 bg-slate-50 p-3">
+              <p className="text-slate-500">Checks</p>
               <p className="font-black">
                 {done}/{total}
               </p>
             </div>
           </div>
           <div className="grid grid-cols-2 gap-2">
-            <button className="rounded-md bg-white px-3 py-3 text-sm font-black text-slate-950" onClick={onSeed}>
+            <button className="rounded-md bg-slate-950 px-3 py-3 text-sm font-black text-white" onClick={onSeed}>
               Seed
             </button>
-            <button className="rounded-md border border-white/15 px-3 py-3 text-sm font-black" onClick={onPrint}>
+            <button className="rounded-md border border-slate-300 px-3 py-3 text-sm font-black" onClick={onPrint}>
               Print/PDF
             </button>
           </div>

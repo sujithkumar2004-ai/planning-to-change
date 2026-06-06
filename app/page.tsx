@@ -31,13 +31,34 @@ export default function LoginPage() {
 
   return (
     <main className="grid min-h-screen place-items-center px-4 py-8">
-      <section className="w-full max-w-md rounded-lg border border-slate-200 bg-white p-6 shadow-2xl">
-        <p className="text-xs font-black uppercase text-emerald-700">Exam Planner Admin</p>
-        <h1 className="mt-3 text-4xl font-black leading-none text-slate-950">Sign in to your planner</h1>
-        <p className="mt-3 text-sm leading-6 text-slate-600">
-          Progress, notes, scores, and seeded planner days are stored in PostgreSQL.
-        </p>
-        <form className="mt-6 grid gap-4" onSubmit={handleSubmit}>
+      <section className="grid w-full max-w-5xl overflow-hidden rounded-lg border border-slate-200 bg-white shadow-2xl md:grid-cols-[1.05fr_0.95fr]">
+        <div className="bg-slate-950 p-6 text-white md:p-8">
+          <p className="text-xs font-black uppercase text-amber-300">Exam Planner Admin</p>
+          <h1 className="mt-4 max-w-lg text-4xl font-black leading-none tracking-normal md:text-6xl">
+            Lock in the day before the day starts.
+          </h1>
+          <p className="mt-5 max-w-lg text-sm leading-6 text-slate-300 md:text-base">
+            PostgreSQL-backed progress for GATE ME, CAT, DA, JAM, gym, revision, mocks, backlog, notes, and daily scores.
+          </p>
+          <div className="mt-8 grid grid-cols-3 gap-2 text-sm">
+            <div className="border border-white/10 bg-white/5 p-3">
+              <p className="text-2xl font-black">246</p>
+              <p className="text-slate-400">days</p>
+            </div>
+            <div className="border border-white/10 bg-white/5 p-3">
+              <p className="text-2xl font-black">9</p>
+              <p className="text-slate-400">checks</p>
+            </div>
+            <div className="border border-white/10 bg-white/5 p-3">
+              <p className="text-2xl font-black">DB</p>
+              <p className="text-slate-400">saved</p>
+            </div>
+          </div>
+        </div>
+        <div className="p-6 md:p-8">
+          <p className="text-xs font-black uppercase text-emerald-700">Secure access</p>
+          <h2 className="mt-3 text-3xl font-black leading-none text-slate-950">Sign in</h2>
+          <form className="mt-6 grid gap-4" onSubmit={handleSubmit}>
           <label className="grid gap-2 text-sm font-black text-slate-800">
             Username
             <input
@@ -65,11 +86,8 @@ export default function LoginPage() {
           >
             {isLoading ? "Signing in..." : "Open dashboard"}
           </button>
-        </form>
-        <p className="mt-4 text-xs leading-5 text-slate-500">
-          Defaults for local setup are `admin` / `planner-2026`. Change them with `ADMIN_USERNAME` and
-          `ADMIN_PASSWORD`.
-        </p>
+          </form>
+        </div>
       </section>
     </main>
   );

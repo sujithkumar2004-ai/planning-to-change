@@ -66,21 +66,21 @@ export function DayCard({ day, isToday, onProgressChange, onNotesChange }: DayCa
   return (
     <article
       id={`day-${day.date}`}
-      className={`grid gap-4 rounded-lg border bg-white p-4 shadow-sm md:grid-cols-[140px_1fr] ${
+      className={`grid gap-4 rounded-lg border bg-white p-3 shadow-sm transition md:grid-cols-[150px_1fr] md:p-4 ${
         isToday ? "border-amber-400 ring-4 ring-amber-100" : "border-slate-200"
       } ${isDone ? "bg-emerald-50/60" : ""}`}
     >
-      <aside className="rounded-lg border border-slate-200 bg-slate-50 p-4 md:sticky md:top-24 md:self-start">
-        <p className="text-xs font-black uppercase text-slate-500">
+      <aside className="border border-slate-200 bg-slate-950 p-4 text-white md:sticky md:top-24 md:self-start">
+        <p className="text-xs font-black uppercase text-slate-400">
           {day.dayName}
           {isToday ? " • Today" : ""}
         </p>
-        <p className="mt-2 text-2xl font-black text-slate-950">{day.date.slice(5)}</p>
-        <p className="mt-1 text-xs text-slate-500">Week {day.weekNumber}</p>
-        <p className="mt-4 text-sm font-black text-slate-950">
+        <p className="mt-2 text-2xl font-black">{day.date.slice(5)}</p>
+        <p className="mt-1 text-xs text-slate-400">Week {day.weekNumber}</p>
+        <p className="mt-4 text-sm font-black">
           {score}/{progressKeys.length}
         </p>
-        <div className="mt-2 h-2 overflow-hidden rounded-full bg-slate-200">
+        <div className="mt-2 h-2 overflow-hidden rounded-full bg-slate-700">
           <div className="h-full rounded-full bg-emerald-500" style={{ width: `${(score / progressKeys.length) * 100}%` }} />
         </div>
       </aside>
@@ -91,9 +91,14 @@ export function DayCard({ day, isToday, onProgressChange, onNotesChange }: DayCa
           {day.mockTask ? <span className="rounded-full bg-rose-100 px-3 py-1 text-xs font-black text-rose-800">Mock</span> : null}
           {day.catTask ? <span className="rounded-full bg-emerald-100 px-3 py-1 text-xs font-black text-emerald-800">CAT Active</span> : null}
         </div>
-        <div className="mt-4 grid gap-3 lg:grid-cols-2">
+        <div className="mt-4 grid gap-3 lg:grid-cols-3">
           {visibleTasks.map((task) => (
-            <section key={task.field} className="rounded-lg border border-slate-200 bg-slate-50 p-3">
+            <section
+              key={task.field}
+              className={`border p-3 ${
+                day.progress?.[task.field] ? "border-emerald-300 bg-emerald-50" : "border-slate-200 bg-slate-50"
+              }`}
+            >
               <div className="flex items-start gap-3">
                 <input
                   className="mt-1 h-4 w-4 accent-emerald-600"
