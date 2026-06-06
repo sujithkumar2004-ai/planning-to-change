@@ -23,13 +23,13 @@ Production-ready Next.js 14 App Router planner for GATE ME, CAT, DA, JAM MA, JAM
 Create `.env` locally and add the same variables in Vercel.
 
 ```bash
-DATABASE_URL="postgresql://USER:PASSWORD@HOST:5432/DB?sslmode=require"
+POSTGRES_PRISMA_URL="postgresql://USER:PASSWORD@HOST:5432/DB?sslmode=require"
 AUTH_SECRET="replace-with-a-long-random-secret"
 ADMIN_USERNAME="admin"
 ADMIN_PASSWORD="planner-2026"
 ```
 
-For Supabase or Neon, use their pooled PostgreSQL connection string for `DATABASE_URL`.
+For Supabase, Neon, or Vercel Postgres, use the pooled PostgreSQL connection string for `POSTGRES_PRISMA_URL`.
 
 ## Local Setup
 
@@ -70,7 +70,7 @@ All planner API routes require the admin session cookie.
 
 1. Push the repo to GitHub.
 2. Create a PostgreSQL database on Supabase or Neon.
-3. Add `DATABASE_URL`, `AUTH_SECRET`, `ADMIN_USERNAME`, and `ADMIN_PASSWORD` in Vercel project settings.
+3. Add `POSTGRES_PRISMA_URL`, `AUTH_SECRET`, `ADMIN_USERNAME`, and `ADMIN_PASSWORD` in Vercel project settings.
 4. Set the build command to `npm run build`.
 5. Deploy.
 6. Run migrations against production:
