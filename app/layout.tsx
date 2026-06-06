@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Personal Detail Planner",
-  description: "Frontend-only personal detail planner with PDF uploads"
+  title: "Exam Planner",
+  description: "PostgreSQL-backed GATE ME, CAT, DA, JAM, gym, revision, mock, and backlog planner"
 };
 
 export default function RootLayout({

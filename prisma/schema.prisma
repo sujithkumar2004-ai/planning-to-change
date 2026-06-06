@@ -1,0 +1,53 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model PlannerDay {
+  id          String   @id @default(cuid())
+  date        DateTime @unique
+  dayName     String
+  weekNumber  Int
+  phase       String
+
+  gateTask    String
+  catTask     String?
+  daTask      String?
+  jamMaTask   String?
+  jamPhTask   String?
+  gymTask     String?
+  revision    String?
+  mockTask    String?
+  backlogTask String?
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  progress    Progress?
+}
+
+model Progress {
+  id            String     @id @default(cuid())
+  plannerDayId  String     @unique
+  plannerDay    PlannerDay @relation(fields: [plannerDayId], references: [id], onDelete: Cascade)
+
+  gymDone       Boolean    @default(false)
+  gateDone      Boolean    @default(false)
+  catDone       Boolean    @default(false)
+  daDone        Boolean    @default(false)
+  jamMaDone     Boolean    @default(false)
+  jamPhDone     Boolean    @default(false)
+  revisionDone  Boolean    @default(false)
+  mockDone      Boolean    @default(false)
+  backlogDone   Boolean    @default(false)
+
+  notes         String?
+  dailyScore    Int        @default(0)
+
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+}
